@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zakat Calculator - Istiqaamah Muslim Community</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #004d40;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      background: #004d40;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 4px;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #00695c;
+    }
+
+    .result {
+      margin-top: 20px;
+      background: #e0f2f1;
+      padding: 15px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>Zakat Calculator<br><small>Istiqaamah Muslim Community – Tororo</small></h2>
+
+    <form id="zakatForm">
+      <label>1. Cash (UGX):</label>
+      <input type="number" id="cash" min="0" step="any">
+
+      <label>2. Gold (grams):</label>
+      <input type="number" id="gold" min="0" step="any">
+
+      <label>3. Silver (grams):</label>
+      <input type="number" id="silver" min="0" step="any">
+
+      <label>4. Business Inventory (UGX):</label>
+      <input type="number" id="inventory" min="0" step="any">
+
+      <label>5. Receivable Debts (UGX):</label>
+      <input type="number" id="debts" min="0" step="any">
+
+      <label>6. Agricultural Produce (UGX):</label>
+      <input type="number" id="agriculture" min="0" step="any">
+
+      <label>7. Liabilities/Debts You Owe (UGX):</label>
+      <input type="number" id="liabilities" min="0" step="any">
+
+      <label>Current Gold Price per Gram (UGX):</label>
+      <input type="number" id="goldPrice" value="300000" min="0" step="any">
+
+      <button type="button" onclick="calculateZakat()">Calculate Zakat</button>
+    </form>
+
+    <div class="result" id="result" style="display: none;"></div>
+  </div>
+
+  <script>
+    function calculateZakat() {
+      const cash = parseFloat(document.getElementById('cash').value) || 0;
+      const gold = parseFloat(document.getElementById('gold').value) || 0;
+      const silver = parseFloat(document.getElementById('silver').value) || 0;
+      const inventory = parseFloat(document.getElementById('inventory').value) || 0;
+      const debtsReceivable = parseFloat(document.getElementById('debts').value) || 0;
+      const agriculture = parseFloat(document.getElementById('agriculture').value) || 0;
+      const liabilities = parseFloat(document.getElementById('liabilities').value) || 0;
+      const goldPrice = parseFloat(document.getElementById('goldPrice').value) || 0;
+      const goldValue = gold * goldPrice;
+      const silverValue = silver * (goldPrice * 0.012); // assume silver is 1.2% of gold price
+      const totalAssets = cash + goldValue + silverValue + inventory + debtsReceivable + agriculture;
+      const netAssets = totalAssets - liabilities;
+      const nisab = 85 * goldPrice; // 85 grams of gold
+      let resultHTML = "";
+      if (netAssets >= nisab) {
+        const zakatDue = netAssets * 0.025;
+        resultHTML += `<strong>Total Net Assets:</strong> UGX ${netAssets.toLocaleString()}<br>`;
+        resultHTML += `<strong>Zakat Due (2.5%):</strong> UGX ${zakatDue.toLocaleString()}`;
+      } else {
+        resultHTML += `Your total net assets (UGX ${netAssets.toLocaleString()}) are below the Nisab threshold (UGX ${nisab.toLocaleString()}).<br>`;
+        resultHTML += `No Zakat is due at this time.`;
+      }
+      const resultBox = document.getElementById('result');
+      resultBox.innerHTML = resultHTML;
+      resultBox.style.display = 'block';
+    }
+  </script>
+
+</body>
+
+</html>
